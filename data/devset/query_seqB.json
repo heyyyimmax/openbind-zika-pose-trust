@@ -1,0 +1,4 @@
+{"query":{"type":"group","logical_operator":"and","nodes":[
+ {"type":"terminal","service":"sequence","parameters":{"evalue_cutoff":1e-10,"identity_cutoff":0.9,"sequence_type":"protein","value":"SMGKSVDMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVEE"}},
+ {"type":"terminal","service":"text","parameters":{"attribute":"rcsb_entry_info.nonpolymer_entity_count","operator":"greater","value":0}}]},
+ "return_type":"entry","request_options":{"return_all_hits":true}}

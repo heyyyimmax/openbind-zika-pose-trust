@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+type: software
+title: "Code for the final submission to the OpenBind Blind Challenge 1 (Zika NS2B-NS3 protease)"
+abstract: "Scripts that generated, selected, changed, repaired and zipped the 400 ligand poses of one submission to the OpenBind Blind Challenge 1, with a script that rebuilds the submission zip byte for byte from its member files."
+authors:
+  - given-names: "Maximilian"
+    family-names: "Wilke"
+license: Apache-2.0
+keywords:
+  - protein-ligand structure prediction
+  - co-folding
+  - pose selection
+  - Zika virus
+  - NS2B-NS3 protease

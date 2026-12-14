@@ -1,7 +1,7 @@
 """Step 4 (label-free): apply the declared rules (RULES-declared.md v1 + v2) mechanically to the step-1 and step-3 tables.
 
 Run: .venv/bin/python -I data/forecast/ladder-lane-2026-11-25/code/step4_decide.py > data/forecast/ladder-lane-2026-11-25/step4_stdout.txt
-Writes ladder_decisions.csv (default lane, 57 rows), sensitivities_by_item.csv, sensitivities_summary.csv, reason_code_counts.csv, overlap_tables.txt.
+Writes ladder_decisions_prelim.csv (default lane, 57 rows; step 5 writes the final ladder_decisions.csv), suppliers_by_item.csv, sensitivities_by_item.csv and sensitivities_summary.csv.
 The parameters of every variant are written in this file before it is run; the default lane is VARIANTS['default'].
 """
 import json

@@ -57,7 +57,7 @@ The code is a record of what ran, not a software package. Scripts keep the names
 
 ### Repair: `code/repair/`
 
-`repair.py` is standalone (it imports only numpy, RDKit and SciPy). It is a Python function with no command line: put `code/repair/` on `PYTHONPATH` and call `repair(lig, protein_xyz, protein_vdw, smiles)` from `repair.py`. `lig` is the predicted ligand as an RDKit molecule (heavy atoms, bond orders, 3D coordinates), `protein_xyz` and `protein_vdw` are the coordinates (N x 3) and van der Waals radii (N) of the protein heavy atoms near the ligand, and `smiles` is the compound's SMILES. It returns an RDKit molecule in the SMILES atom order with one conformer, or `None` if the ligand does not match the SMILES or cannot be repaired. It reads no file and no reference structure. The scripts that applied it to the one pose and assembled that pose's file follow after the challenge closes, because they name a blind compound.
+`repair.py` is standalone (it imports only numpy, RDKit and SciPy). It is a Python function with no command line: put `code/repair/` on `PYTHONPATH` and call `repair(lig, protein_xyz, protein_vdw, smiles)` from `repair.py`. `lig` is the predicted ligand as an RDKit molecule (heavy atoms, bond orders, 3D coordinates), `protein_xyz` and `protein_vdw` are the coordinates (N x 3) and van der Waals radii (N) of the protein heavy atoms near the ligand, and `smiles` is the compound's SMILES. It returns an RDKit molecule in the SMILES atom order with one conformer, or `None` if the ligand does not match the SMILES or cannot be repaired. It reads no file and no reference structure. The scripts that applied it to the one pose and assembled that pose's file are listed by hash only (see "Scripts that are not released" below).
 
 ### Zip assembly and validation: `code/zip/`
 
@@ -66,6 +66,10 @@ The code is a record of what ran, not a software package. Scripts keep the names
 | `zip_assemble.py` | the zip writer (`write_zip`) and the independent checks of a zip |
 | `validate_submission.py` | runs the organisers' validator on a zip against the full ID and SMILES list |
 | `assemble_final_zip.py` | new for this release: collects the 400 member files, checks that the writer is the pinned one, calls `write_zip` unchanged and prints the SHA-256 |
+
+### Trust Card modules: `code/card/`
+
+Two small modules rewritten from project scripts, kept to the same rules. `precedent_check.py`: for a predicted complex, finds the nearest related crystal in a library you give it, superposes the pockets, and reports the RMSD of the shared core, a band, a tolerance reading and whether the anchor entry predates the model's training cutoff. `confidence_thirds.py`: tabulates picks by the model's own confidence third and the precedent band; with your own right-or-wrong labels it adds counts and exact intervals. `code/card/README.md` gives inputs, outputs, limits, how the modules were checked and the SHA-256 of the project scripts they were rewritten from; `code/card/example/` runs module 1 on six public PDB entries, and `code/card/tests/` holds the unit tests. The Trust Card's renderer, forecast rates and text are not part of this release.
 
 ### Data: `data/`
 
@@ -134,6 +138,19 @@ Two scripts record their own SHA-256 when they run: `fragselect_picks.py` writes
 - **Public third-party data.** The development-set crystal files (RCSB) and the Runs N' Poses data are not redistributed, and neither is the organisers' repository with the evaluation code and the validator, which several scripts import.
 - **Steps with no saved script.** (a) The alignments came from one Boltz-2 run on a single compound with its MSA-server option, against the public ColabFold server with greedy pairing; the two result files are in `data/msa/`, but the exact flags beyond those were not recorded. (b) The development-set files were fetched from RCSB once, with the query in `data/devset/` and public entry and coordinate calls; no fetch script was kept. (c) The fine-tune task file shards the 67 fragment names across four tasks with a four-line rule (names taken every fourth, three seeds), documented here instead of released as code. (d) The script that reduced the Protenix index to one row per training entry is not in the repository; its output, the index itself, is.
 - **Orchestration of the final build.** The scripts that built the lane table, staged dry-run zips and ran the validity battery are not included, because they hold per-compound lists. `assemble_final_zip.py` replaces them for the byte-level step: the zip is fixed by the member files and the unchanged writer, and the proof below shows that.
+- **Scripts that are not released.** Nine scripts of the repair and forecast steps are listed by hash only: they cannot run without our internal files, and the declared-rates step also needs two pricing scripts that are not part of this release. The forecast files that the forecast scripts wrote, the registered method documents and the hash list are on the posted list and follow after the challenge closes. SHA-256 of the files that ran, each equal to its line in our code hash list (`code-SHA256SUMS.txt`, SHA-256 `6e8c02d16f2bef3368a6e77f09162dde0af8e33ceb53476c30c2e6a2f53f21ff`, which is itself on the posted hash list of 7 Dec):
+
+  | File | What it does | SHA-256 |
+  |---|---|---|
+  | `pbfix263_2026-11-19.py` | Feasibility run of the repair on the one PoseBusters-invalid pick, with its registered success rule. | `34105ddbc50c4a5aebc122772ebd9946756a7491ea345a3b9d6ca1758963b76a` |
+  | `step2_assemble_263.py` | Writes the repaired ligand coordinates into the archived entry's own file for that pick (protein lines kept). | `e60a69393773c42ce53455a8108be7e5a46529e9f82d3fa8f156581e5867868e` |
+  | `make_declared_rates.py` | Computes the declared success rates of the changed picks from a recorded pricing model (seeded, no labels). | `e356a32af0d48ea3cad7ab9c06e5527e39f66abd08f552b6bb1515b0ceacbd9b` |
+  | `copy_forecast.py` | Copies the frozen trust, forecast and per-group files of the earlier picks into the final forecast tag and adds the declared rates. | `b20ac105a8de09530c52602d8642de9b3a618d7a1e956fc27fe0c47df71cd591` |
+  | `freeze_lenient_table.py` | Builds the lenient-frame table of the change distribution with a frozen script. | `9a110df105ff648f90c078f3e854add0e1a7a7438394cb7a97cd52f70a30a453` |
+  | `l3_common.py` | Shared helpers of the forecast tools (root detection, location rules). | `8f2a4e4a788571fe56581fd93250e49cb67ae02e1be3109e2ebff632f1b6c014` |
+  | `rates_contract.py` | The contract of the per-item rates file (header, one row per changed pick, group rules). | `de1af093a729ffa9c4e92e66e6074362592913a0bb51c79f2372da8520933c04` |
+  | `release_scan.py` | Scans public forecast files for banned phrases and figures from a block list. | `5daea738f5cafa257d7737fca50ee2d7b20b5d5e111debfccd5ad8e627554c85` |
+  | `forecast_tag_layout_declared.schema.json` | JSON schema of the forecast file layout. | `e5258c94d77ce799a2d16573d335e7e58b5cfc84297aeb12e5f3e834a29ee15b` |
 
 ## Running the scripts
 

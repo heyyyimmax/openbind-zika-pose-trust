@@ -180,3 +180,5 @@ On the Mac that built the zip, the second and third commands gave the SHA-256 ab
 ## Licences and citation
 
 Code: Apache-2.0 (`LICENSE`). Documents, including this file and the report: CC-BY-4.0 (`LICENSE-docs`). Please cite the repository with `CITATION.cff`.
+
+The challenge inputs come from OpenBind Blind Challenge 1, run by OpenBind with OpenADMET: the 400 compound SMILES are the dataset `openadmet/openbind-blind-challenge-1` on Hugging Face (Apache-2.0), and the construct sequence and the apo structure come from the challenge tutorial repository. The predicted poses in the GitHub release `blind-outputs-2026-12-17` are derived from these inputs; the dataset and the tutorial repository are not redistributed.

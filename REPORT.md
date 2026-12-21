@@ -181,7 +181,7 @@ Table C5 gives the confidence summary of the selected poses. The confidence scor
 
 Two later outside timestamps, both made after the interim results and before the final upload, cover the tier C files. On 2 Dec 2026 a manifest of the frozen files that had changed or been added since 3 Nov was timestamped; it lists the SHA-256 of each of the four route G poses and of the repaired pose, byte for byte as in the final zip, and the files of the template-guided candidates built on 7 Nov. On 7 Dec the hash list of the final submission was timestamped; it lists the final zip, the file of the 400 member hashes and the 2 Dec manifest. Each shows that the bytes existed before its time, not when we chose them. The proofs of all four timestamps are released after the close, with the manifests and hash lists they stamp, so that each date can be checked.
 
-Our tier listing, which we intend to release after the close (rows that fail our release check stay hash-only), gives each listed file a tier (Table 1 shows the tier of each kind of pick).
+Our tier listing, `tiers.tsv` in the GitHub release `blind-outputs-2026-12-17` (rows that fail our release check stay hash-only), gives each listed file a tier (Table 1 shows the tier of each kind of pick).
 
 **Table 3. Tier key.** (Tier B, a hash in our own dated log from before the holdout opened, is unused here.)
 
